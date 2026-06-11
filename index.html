@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Tot Nou — Carta</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --text: #1a1a18;
+    --muted: #6b6b67;
+    --border: rgba(0,0,0,0.10);
+    --accent: #1a1a18;
+    --accent-light: #f0ede8;
+    --green-bg: #e8f5ee;
+    --green-text: #1a6640;
+    --amber-bg: #fef3dc;
+    --amber-text: #7a4f0c;
+    --radius: 14px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .carta {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 0 3rem;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 2.5rem 1.5rem 2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 26px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    letter-spacing: -0.5px;
+  }
+
+  .bar-name {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+
+  .bar-loc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* TABS */
+  .tabs-wrap {
+    background: var(--surface);
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .tab.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+
+  /* CONTENT */
+  .content { padding: 0 1rem; }
+
+  .category { display: none; }
+  .category.visible { display: block; }
+
+  .section { margin-top: 1.75rem; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .items-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .item:last-child { border-bottom: none; }
+
+  .item-left { flex: 1; min-width: 0; }
+
+  .item-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .item-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .item-price {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+  .badge-pop { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-new { background: var(--green-bg); color: var(--green-text); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin: 2rem 1rem 0;
+    padding: 1.5rem;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111110;
+      --surface: #1c1c1a;
+      --text: #f0ede8;
+      --muted: #888884;
+      --border: rgba(255,255,255,0.10);
+      --accent: #f0ede8;
+      --accent-light: #2a2a28;
+      --green-bg: #0d2e1a;
+      --green-text: #5ecb89;
+      --amber-bg: #2a1e06;
+      --amber-text: #f5b84a;
+    }
+    .logo { background: #f0ede8; color: #111110; }
+  }
+</style>
+</head>
+<body>
+
+<div class="carta">
+
+  <div class="header">
+    <div class="logo">TN</div>
+    <div class="bar-name">El Tot Nou</div>
+    <div class="bar-loc">Sant Julià de Lòria · Andorra</div>
+  </div>
+
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button class="tab active" onclick="showCat('cafes',this)">Cafès</button>
+      <button class="tab" onclick="showCat('tapes',this)">Tapes</button>
+      <button class="tab" onclick="showCat('entrepans',this)">Entrepans</button>
+      <button class="tab" onclick="showCat('begudes',this)">Begudes</button>
+      <button class="tab" onclick="showCat('postres',this)">Postres</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- CAFÈS -->
+    <div id="cafes" class="category visible">
+      <div class="section">
+        <div class="section-title">Cafès i infusions</div>
+        <div class="items-card">
+          <div class="item"><div class="item-left"><div class="item-name">Cafè sol</div></div><div class="item-price">1,20 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Cafè amb llet</div></div><div class="item-price">1,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Tallat</div></div><div class="item-price">1,30 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Cappuccino</div></div><div class="item-price">2,00 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Infusió</div><div class="item-desc">Menta, camamilla, til·la</div></div><div class="item-price">1,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Xocolata calenta</div></div><div class="item-price">2,20 €</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAPES -->
+    <div id="tapes" class="category">
+      <div class="section">
+        <div class="section-title">Tapes i picada</div>
+        <div class="items-card">
+          <div class="item"><div class="item-left"><div class="item-name">Pa amb tomàquet <span class="badge badge-pop">Popular</span></div></div><div class="item-price">2,00 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Patates braves</div></div><div class="item-price">4,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Croquetes casolanes</div><div class="item-desc">Porció de 6 unitats</div></div><div class="item-price">5,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Truita de patates</div><div class="item-desc">Amb o sense ceba</div></div><div class="item-price">4,00 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Pernil ibèric</div></div><div class="item-price">7,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Taula de formatges <span class="badge badge-new">Nou</span></div><div class="item-desc">Selecció de temporada</div></div><div class="item-price">8,00 €</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTREPANS -->
+    <div id="entrepans" class="category">
+      <div class="section">
+        <div class="section-title">Entrepans i plats ràpids</div>
+        <div class="items-card">
+          <div class="item"><div class="item-left"><div class="item-name">Entrepà de pernil</div><div class="item-desc">Pa de pagès, mantequilla</div></div><div class="item-price">4,00 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Bikini</div><div class="item-desc">Pernil i formatge</div></div><div class="item-price">3,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Entrepà vegetal</div><div class="item-desc">Formatge fresc, tomàquet, enciam</div></div><div class="item-price">4,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Plat del dia</div><div class="item-desc">Consultar a la pissarra</div></div><div class="item-price">8,50 €</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEGUDES -->
+    <div id="begudes" class="category">
+      <div class="section">
+        <div class="section-title">Begudes fredes</div>
+        <div class="items-card">
+          <div class="item"><div class="item-left"><div class="item-name">Aigua mineral</div><div class="item-desc">50 cl</div></div><div class="item-price">1,20 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Refresc</div><div class="item-desc">Coca-Cola, Fanta, Sprite</div></div><div class="item-price">2,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Cervesa ampolla</div><div class="item-desc">33 cl</div></div><div class="item-price">2,80 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Cervesa de pressió</div><div class="item-desc">Mitja pinta</div></div><div class="item-price">2,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Vi de la casa</div><div class="item-desc">Copa</div></div><div class="item-price">2,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Suc natural de taronja</div></div><div class="item-price">3,50 €</div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Copes i combinats</div>
+        <div class="items-card">
+          <div class="item"><div class="item-left"><div class="item-name">Gin tònic</div><div class="item-desc">Selecció de gins</div></div><div class="item-price">7,00 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Vermut</div><div class="item-desc">Amb aperitiu</div></div><div class="item-price">4,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Combinat estàndard</div></div><div class="item-price">6,00 €</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POSTRES -->
+    <div id="postres" class="category">
+      <div class="section">
+        <div class="section-title">Postres</div>
+        <div class="items-card">
+          <div class="item"><div class="item-left"><div class="item-name">Crema catalana</div></div><div class="item-price">3,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Pastís de xocolata</div><div class="item-desc">Porció</div></div><div class="item-price">4,00 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Gelat artesà</div><div class="item-desc">2 boles, sabors de temporada</div></div><div class="item-price">3,50 €</div></div>
+          <div class="item"><div class="item-left"><div class="item-name">Fruita de temporada</div></div><div class="item-price">3,00 €</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Tots els preus inclouen IVA<br>
+      Servei de taula disponible · Terrassa oberta<br>
+      <strong>El Tot Nou</strong> · Sant Julià de Lòria
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showCat(id, btn) {
+  document.querySelectorAll('.category').forEach(c => c.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
